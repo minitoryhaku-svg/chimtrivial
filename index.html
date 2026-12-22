@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="ХимТривиал" />
@@ -13,6 +13,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./fonts/fonts.css" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -22,7 +23,7 @@
       <div class="topbar-inner">
         <button id="brand-home-btn" class="brand" type="button" aria-label="На главную">
           <span class="brand-mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 3h6"/>
               <path d="M10 3v6.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 9.5V3"/>
               <path d="M7.5 15h9"/>
@@ -31,7 +32,7 @@
           <span class="brand-name">ХимТривиал</span>
         </button>
 
-        <!-- Desktop Navigation -->
+        <!-- Desktop Navigation (Tabs pattern from template) -->
         <nav class="desktop-nav" aria-label="Основная навигация">
           <button class="nav-btn active" data-tab="train" type="button">Тренажёр</button>
           <button class="nav-btn" data-tab="mistakes" type="button">
@@ -45,15 +46,15 @@
         </nav>
 
         <div class="topbar-actions">
-          <button id="install-btn" class="header-action" type="button" title="Установить на телефон">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button id="install-btn" class="header-action fx-sink" type="button" title="Установить на телефон">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="6" y="2" width="12" height="20" rx="2.5"/>
               <path d="M12 18h.01"/>
             </svg>
             <span class="hide-xs">На телефон</span>
           </button>
-          <button id="theme-btn" class="icon-btn" type="button" aria-label="Тема: как в системе" title="Тема: как в системе">
-            <svg id="theme-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button id="theme-btn" class="icon-btn fx-sink" type="button" aria-label="Тема: как в системе" title="Тема: как в системе">
+            <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="9"/>
               <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
             </svg>
@@ -71,7 +72,7 @@
           <div class="setup-header">
             <div>
               <h1 class="page-title">Тренажёр формул</h1>
-              <p class="page-lead desktop-only">Выберите уровень сложности и направление — три варианта ответа, мгновенный разбор ошибок.</p>
+              <p class="page-lead desktop-only">Три похожих варианта ответа, разбор ошибок и повтор слабых соединений.</p>
             </div>
             <div class="mastery-chip">
               <span class="mastery-label">Изучено</span>
@@ -108,14 +109,14 @@
 
           <!-- Start Actions -->
           <div class="action-bar">
-            <button id="start-quiz-btn" type="button" class="btn btn-primary btn-lg">
+            <button id="start-quiz-btn" type="button" class="btn btn-primary btn-lg fx-nudge fx-sink">
               <span>Начать тест</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14"/>
                 <path d="m13 6 6 6-6 6"/>
               </svg>
             </button>
-            <button id="quick-mistakes-btn" type="button" class="btn btn-outline-warn btn-lg hidden">
+            <button id="quick-mistakes-btn" type="button" class="btn btn-outline-warn btn-lg fx-sink hidden">
               Исправить ошибки (<span id="quick-mistakes-count">0</span>)
             </button>
           </div>
@@ -125,7 +126,7 @@
         <div id="view-quiz" class="quiz-layout hidden">
           <div class="quiz-topbar">
             <button id="exit-quiz-btn" type="button" class="text-btn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M19 12H5"/>
                 <path d="m11 18-6-6 6-6"/>
               </svg>
@@ -137,7 +138,7 @@
               <span class="meta-sep" aria-hidden="true">·</span>
               <span id="quiz-progress-text" class="meta-num">1 / 10</span>
               <span id="quiz-streak-wrap" class="meta-streak hidden" title="Серия верных ответов">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M13.5 2.3c.4 3.1-1.3 5-2.6 6.4-.8.9-1.4 1.6-1.4 2.8 0 1 .7 1.8 1.6 1.9 1 .1 1.8-.6 2-1.6.1-.6.8-.9 1.3-.5 2 1.6 3.1 4 3.1 6.4 0 3.5-2.7 6.3-6 6.3s-6-2.8-6-6.3c0-3.4 2-6.2 4.3-8.6 1.5-1.6 3-3.5 2.9-6.2 0-.6.7-.9.8-.6z"/>
                 </svg>
                 <span id="quiz-streak-text">0</span>
@@ -156,7 +157,7 @@
           </div>
 
           <!-- Formula / Name Prompt -->
-          <div class="prompt-card">
+          <div id="prompt-card" class="prompt-card">
             <div class="prompt-eyebrow">
               <span id="prompt-category">Кислоты</span>
               <span class="meta-sep" aria-hidden="true">·</span>
@@ -172,10 +173,10 @@
           <div id="feedback-card" class="feedback-card hidden">
             <div class="feedback-top">
               <div id="feedback-header" class="feedback-header"></div>
-              <button id="next-question-btn" type="button" class="btn btn-primary btn-sm">Дальше</button>
+              <button id="next-question-btn" type="button" class="btn btn-primary btn-sm fx-sink">Дальше</button>
             </div>
             <div id="feedback-body" class="feedback-body"></div>
-            <div class="feedback-kbd hide-sm">Нажмите Enter или Пробел для перехода</div>
+            <div class="feedback-kbd hide-sm">Клавиши 1–3 для ответа, Enter или Пробел — дальше</div>
           </div>
         </div>
 
@@ -202,13 +203,13 @@
             </div>
 
             <div class="result-actions">
-              <button id="fix-round-mistakes-btn" type="button" class="btn btn-outline-warn hidden">
+              <button id="fix-round-mistakes-btn" type="button" class="btn btn-outline-warn fx-sink hidden">
                 Исправить ошибки
               </button>
-              <button id="retry-same-btn" type="button" class="btn btn-primary">
+              <button id="retry-same-btn" type="button" class="btn btn-primary fx-sink">
                 Пройти ещё раз
               </button>
-              <button id="back-to-setup-btn" type="button" class="btn btn-secondary">
+              <button id="back-to-setup-btn" type="button" class="btn btn-secondary fx-sink">
                 К уровням
               </button>
             </div>
@@ -231,13 +232,13 @@
           <div class="setup-header">
             <div>
               <h1 class="page-title">Исправить ошибки</h1>
-              <p class="page-lead">Все формулы, в которых были неверные ответы, с разбором и повторной проверкой.</p>
+              <p class="page-lead">Формулы, в которых были неверные ответы, с разбором и повторной проверкой.</p>
             </div>
             <div class="inline-actions">
-              <button id="start-fix-all-btn" type="button" class="btn btn-primary btn-sm hidden">
+              <button id="start-fix-all-btn" type="button" class="btn btn-primary btn-sm fx-sink hidden">
                 Исправить все
               </button>
-              <button id="clear-mistakes-btn" type="button" class="btn btn-ghost btn-sm hidden">
+              <button id="clear-mistakes-btn" type="button" class="btn btn-ghost btn-sm fx-sink hidden">
                 Очистить
               </button>
             </div>
@@ -245,13 +246,13 @@
 
           <div id="mistakes-empty" class="surface-card empty-state">
             <div class="empty-mark" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M20 6 9 17l-5-5"/>
               </svg>
             </div>
             <h3>Ошибок нет</h3>
-            <p class="muted-note">Пройдите тест — если встретится сложная формула, она автоматически попадёт сюда с подробным объяснением.</p>
-            <button id="go-train-from-empty-btn" type="button" class="btn btn-primary btn-sm">Перейти к тренажёру</button>
+            <p class="muted-note">Пройдите тест — любая сложная формула автоматически попадёт сюда с подробным объяснением.</p>
+            <button id="go-train-from-empty-btn" type="button" class="btn btn-primary btn-sm fx-sink">Перейти к тренажёру</button>
           </div>
 
           <div id="mistakes-cards-list" class="stack-sm"></div>
@@ -266,12 +267,12 @@
               <h1 class="page-title">Все формулы</h1>
               <p class="page-lead">Полная база соединений для поиска, быстрого повторения и самопроверки.</p>
             </div>
-            <span id="ref-count" class="mastery-chip">92 соединения</span>
+            <span id="ref-count" class="mastery-chip">Все 92 соединения</span>
           </div>
 
           <div class="ref-toolbar">
             <div class="search-wrap">
-              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="7"/>
                 <path d="m20 20-3.5-3.5"/>
               </svg>
@@ -285,10 +286,10 @@
             </div>
 
             <div class="ref-actions-row">
-              <button id="ref-start-all-btn" type="button" class="btn btn-primary btn-sm">
+              <button id="ref-start-all-btn" type="button" class="btn btn-primary btn-sm fx-sink">
                 Пройти тест по всем (92)
               </button>
-              <button id="ref-toggle-blur-btn" type="button" class="btn btn-secondary btn-sm">
+              <button id="ref-toggle-blur-btn" type="button" class="btn btn-secondary btn-sm fx-sink">
                 Скрыть названия
               </button>
             </div>
@@ -314,7 +315,7 @@
 
     <!-- Desktop Footer -->
     <footer class="app-footer">
-      <span>ХимТривиал · Офлайн-тренажёр · Прогресс сохраняется локально</span>
+      <span>ХимТривиал · Офлайн-тренажёр · Прогресс сохраняется на устройстве</span>
       <button id="reset-progress-btn" type="button" class="link-btn">Сбросить прогресс</button>
     </footer>
 
@@ -322,7 +323,7 @@
     <nav class="mobile-nav" aria-label="Мобильная навигация">
       <button class="mob-nav-btn active" data-tab="train" type="button">
         <span class="mob-nav-ico">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 3h6"/>
             <path d="M10 3v6.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 9.5V3"/>
             <path d="M7.5 15h9"/>
@@ -332,7 +333,7 @@
       </button>
       <button class="mob-nav-btn" data-tab="mistakes" type="button">
         <span class="mob-nav-ico">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="9"/>
             <path d="M12 8v4"/>
             <path d="M12 16h.01"/>
@@ -343,7 +344,7 @@
       </button>
       <button class="mob-nav-btn" data-tab="reference" type="button">
         <span class="mob-nav-ico">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 6h16"/>
             <path d="M4 12h16"/>
             <path d="M4 18h10"/>
@@ -360,7 +361,7 @@
       <div class="modal-head">
         <h3 id="install-modal-title">Установить на телефон</h3>
         <button id="close-install-modal" class="icon-btn" type="button" aria-label="Закрыть">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 6 6 18"/>
             <path d="m6 6 12 12"/>
           </svg>
@@ -376,7 +377,7 @@
           <strong>iPhone (Safari)</strong>
           <p>Нажмите «Поделиться» внизу экрана и выберите «На экран "Домой"».</p>
         </div>
-        <button id="trigger-native-install" type="button" class="btn btn-primary hidden">Установить сейчас</button>
+        <button id="trigger-native-install" type="button" class="btn btn-primary fx-sink hidden">Установить сейчас</button>
       </div>
     </div>
   </div>

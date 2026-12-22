@@ -1,10 +1,17 @@
-const CACHE_NAME = 'chem-trivial-v7';
+const CACHE_NAME = 'chem-trivial-v8';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './data/compounds.js',
+  './fonts/fonts.css',
+  './fonts/onest-cyrillic.woff2',
+  './fonts/onest-latin.woff2',
+  './fonts/unbounded-cyrillic.woff2',
+  './fonts/unbounded-latin.woff2',
+  './fonts/jetbrains-mono-cyrillic.woff2',
+  './fonts/jetbrains-mono-latin.woff2',
   './manifest.webmanifest',
   './icon.svg'
 ];

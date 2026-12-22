@@ -487,12 +487,23 @@
     }
 
     $('prompt-category').textContent = item.category;
+    const promptVal = $('prompt-value');
     if (direction === 'f2n') {
       $('prompt-subtitle').textContent = 'Выберите тривиальное название';
-      $('prompt-value').innerHTML = formatFormula(item.formula);
+      promptVal.classList.add('formula');
+      promptVal.innerHTML = formatFormula(item.formula);
     } else {
       $('prompt-subtitle').textContent = 'Выберите химическую формулу';
-      $('prompt-value').textContent = item.name;
+      promptVal.classList.remove('formula');
+      promptVal.textContent = item.name;
+    }
+
+    // Subtle template entrance animation on new question
+    const promptCard = $('prompt-card');
+    if (promptCard) {
+      promptCard.classList.remove('is-entering');
+      void promptCard.offsetWidth;
+      promptCard.classList.add('is-entering');
     }
 
     // Build 3 options (in fix mode, try to include previous wrong option so the user genuinely distinguishes them!)
@@ -544,7 +555,7 @@
       if (id === item.id) {
         btn.classList.add('correct');
       } else if (id === chosenId) {
-        btn.classList.add('wrong');
+        btn.classList.add('wrong', 'is-shaking');
       } else {
         btn.classList.add('muted');
       }
@@ -629,7 +640,9 @@
     }
     const isLast = quiz.index === quiz.queue.length - 1;
     $('next-question-btn').textContent = isLast ? 'Итоги' : 'Дальше';
-    fb.classList.remove('hidden');
+    fb.classList.remove('hidden', 'is-entering');
+    void fb.offsetWidth;
+    fb.classList.add('is-entering');
   }
 
   function nextQuestion() {
@@ -672,7 +685,7 @@
     const mistakesList = $('result-mistakes-list');
 
     if (errCount > 0 && !quiz.isFixMode) {
-      fixBtn.textContent = `Исправить ошибки (${errCount}) →`;
+      fixBtn.textContent = `Исправить ошибки (${errCount})`;
       fixBtn.classList.remove('hidden');
       mistakesSection.classList.remove('hidden');
       mistakesList.innerHTML = '';
@@ -757,7 +770,7 @@
     }
 
     emptyEl.classList.add('hidden');
-    startAllBtn.textContent = `Исправить все ошибки (${entries.length}) →`;
+    startAllBtn.textContent = `Исправить все (${entries.length})`;
     startAllBtn.classList.remove('hidden');
     clearBtn.classList.remove('hidden');
 
@@ -809,8 +822,8 @@
     if (startAllRefBtn) {
       startAllRefBtn.disabled = filtered.length === 0;
       startAllRefBtn.textContent = filtered.length === COMPOUNDS.length
-        ? `Пройти тест по всем (${filtered.length}) →`
-        : `Тест по выбранным (${filtered.length}) →`;
+        ? `Пройти тест по всем (${filtered.length})`
+        : `Тест по выбранным (${filtered.length})`;
     }
 
     const listEl = $('ref-list');
