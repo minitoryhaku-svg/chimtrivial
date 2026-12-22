@@ -60,35 +60,6 @@
           </button>
         </div>
       </div>
-
-      <!-- Mobile Top Tabs (never blocked by bottom badges or OS nav bar) -->
-      <nav class="mobile-nav" aria-label="Мобильная навигация">
-        <button class="mob-nav-btn active" data-tab="train" type="button">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 3h6"/>
-            <path d="M10 3v6.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 9.5V3"/>
-            <path d="M7.5 15h9"/>
-          </svg>
-          <span>Тренажёр</span>
-        </button>
-        <button class="mob-nav-btn" data-tab="mistakes" type="button">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M12 8v4"/>
-            <path d="M12 16h.01"/>
-          </svg>
-          <span>Ошибки</span>
-          <span id="nav-mistakes-badge-mobile" class="mob-badge hidden">0</span>
-        </button>
-        <button class="mob-nav-btn" data-tab="reference" type="button">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 6h16"/>
-            <path d="M4 12h16"/>
-            <path d="M4 18h10"/>
-          </svg>
-          <span>Все (92)</span>
-        </button>
-      </nav>
     </header>
 
     <!-- Main Content -->
@@ -346,6 +317,41 @@
       <span>ХимТривиал · Офлайн-тренажёр · Прогресс сохраняется локально</span>
       <button id="reset-progress-btn" type="button" class="link-btn">Сбросить прогресс</button>
     </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav" aria-label="Мобильная навигация">
+      <button class="mob-nav-btn active" data-tab="train" type="button">
+        <span class="mob-nav-ico">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 3h6"/>
+            <path d="M10 3v6.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 9.5V3"/>
+            <path d="M7.5 15h9"/>
+          </svg>
+        </span>
+        <span>Тренажёр</span>
+      </button>
+      <button class="mob-nav-btn" data-tab="mistakes" type="button">
+        <span class="mob-nav-ico">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 8v4"/>
+            <path d="M12 16h.01"/>
+          </svg>
+          <span id="nav-mistakes-badge-mobile" class="badge-dot hidden">0</span>
+        </span>
+        <span>Ошибки</span>
+      </button>
+      <button class="mob-nav-btn" data-tab="reference" type="button">
+        <span class="mob-nav-ico">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16"/>
+            <path d="M4 12h16"/>
+            <path d="M4 18h10"/>
+          </svg>
+        </span>
+        <span>Все (92)</span>
+      </button>
+    </nav>
   </div>
 
   <!-- Install Guide Modal -->
