@@ -81,6 +81,27 @@
       .replace(/([A-Za-z\)\]])(\d+)/g, '$1<sub>$2</sub>');
   }
 
+  // Format inline chemical formulas & ion charges inside Russian prose notes
+  function formatProse(raw) {
+    let text = escapeHtml(raw);
+    // Ion charges like Fe2+, Fe3+, Cr3+, CO3^2-, Na+, K+, NH4+
+    text = text.replace(/\b(Fe|Cr|Cu|Ca|Ba|Mg|Zn|Al|Pb)(\d+[+-])/g, '$1<sup>$2</sup>');
+    text = text.replace(/\b(Na|K|Ag|H|Cl|F|Br|I)([+-])(?![A-Za-z0-9])/g, '$1<sup>$2</sup>');
+    text = text.replace(/\b(NH)(4)(\+)/g, '$1<sub>$2</sub><sup>$3</sup>');
+    text = text.replace(/\b(CO)(3)(2-)/g, '$1<sub>$2</sub><sup>2−</sup>');
+    // Standard chemical subscripts (only after Latin element symbol or ')' / ']')
+    text = text.replace(/([A-Za-z\)\]])(\d+)(?!\s*[\+\-])/g, '$1<sub>$2</sub>');
+    return text;
+  }
+
+  function pluralCompounds(n) {
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return 'соединение';
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return 'соединения';
+    return 'соединений';
+  }
+
   function escapeHtml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -112,7 +133,7 @@
       whyWrongHtml = `Формула <strong class="formula">${formatFormula(wrongItem.formula)}</strong> — это <strong>${escapeHtml(wrongItem.name)}</strong> (${escapeHtml(wrongItem.systematic)}). А для названия «${escapeHtml(correctItem.name)}» нужна формула <strong class="formula">${formatFormula(correctItem.formula)}</strong>.`;
     }
 
-    const rightSummaryHtml = `<strong class="formula">${formatFormula(correctItem.formula)}</strong> — <strong>${escapeHtml(correctItem.name)}</strong> (${escapeHtml(correctItem.systematic)}). ${escapeHtml(correctItem.note)}`;
+    const rightSummaryHtml = `<strong class="formula">${formatFormula(correctItem.formula)}</strong> — <strong>${escapeHtml(correctItem.name)}</strong> (${formatProse(correctItem.systematic)}). ${formatProse(correctItem.note)}`;
 
     return {
       whyWrongHtml,
@@ -123,14 +144,14 @@
   // Hint for "Fix Mistakes" mode BEFORE the user chooses again (explains why previous choice was wrong without spoiling the exact answer label)
   function buildPreFixHint(item, prevWrongItem, direction) {
     if (!prevWrongItem) {
-      return `В прошлый раз здесь была ошибка. Подсказка: ${escapeHtml(item.systematic)} (${escapeHtml(item.category.toLowerCase())}). Попробуй выбрать верный вариант снова!`;
+      return `В прошлый раз здесь была ошибка. Подсказка: ${formatProse(item.systematic)} (${escapeHtml(item.category.toLowerCase())}). Попробуй выбрать верный вариант снова!`;
     }
 
     if (direction === 'f2n') {
-      return `В прошлый раз ты выбрал(а) <strong>«${escapeHtml(prevWrongItem.name)}»</strong>, но это не подходит — у «${escapeHtml(prevWrongItem.name)}» формула <strong class="formula">${formatFormula(prevWrongItem.formula)}</strong> (${escapeHtml(prevWrongItem.systematic)}). Посмотри на формулу выше: это <strong>${escapeHtml(item.systematic)}</strong>.`;
+      return `В прошлый раз ты выбрал(а) <strong>«${escapeHtml(prevWrongItem.name)}»</strong>, но это не подходит — у «${escapeHtml(prevWrongItem.name)}» формула <strong class="formula">${formatFormula(prevWrongItem.formula)}</strong> (${formatProse(prevWrongItem.systematic)}). Посмотри на формулу ниже: это <strong>${formatProse(item.systematic)}</strong>.`;
     }
 
-    return `В прошлый раз ты выбрал(а) <strong class="formula">${formatFormula(prevWrongItem.formula)}</strong>, но эта формула относится к соединению <strong>«${escapeHtml(prevWrongItem.name)}»</strong> (${escapeHtml(prevWrongItem.systematic)}). Вспомни формулу для: <strong>${escapeHtml(item.systematic)}</strong>.`;
+    return `В прошлый раз ты выбрал(а) <strong class="formula">${formatFormula(prevWrongItem.formula)}</strong>, но эта формула относится к соединению <strong>«${escapeHtml(prevWrongItem.name)}»</strong> (${formatProse(prevWrongItem.systematic)}). Вспомни формулу для: <strong>${formatProse(item.systematic)}</strong>.`;
   }
 
   // Pick 2 smart distractors (confusables first, then same category/level)
@@ -549,7 +570,7 @@
       fbHeader.textContent = quiz.isFixMode ? 'Ошибка исправлена' : 'Верно';
       fbBody.innerHTML = `
         <div class="explain-row">
-          <strong class="formula">${formatFormula(item.formula)}</strong> — <strong>${escapeHtml(item.name)}</strong> (${escapeHtml(item.systematic)}). ${escapeHtml(item.note)}
+          <strong class="formula">${formatFormula(item.formula)}</strong> — <strong>${escapeHtml(item.name)}</strong> (${formatProse(item.systematic)}). ${formatProse(item.note)}
         </div>
       `;
     } else {
@@ -697,7 +718,7 @@
         <span class="tag-right">Верно: ${rightText}</span>
       </div>
       ${exp ? `<div class="muted-note" style="color:var(--text)">${exp.whyWrongHtml}</div>` : ''}
-      <div class="muted-note">${escapeHtml(item.systematic)}. ${escapeHtml(item.note)}</div>
+      <div class="muted-note">${formatProse(item.systematic)}. ${formatProse(item.note)}</div>
     `;
 
     if (onFixSingle) {
@@ -782,7 +803,7 @@
 
     lastFilteredReference = filtered;
     $('ref-count').textContent = filtered.length === COMPOUNDS.length
-      ? `Все ${filtered.length} соединений`
+      ? `Все ${filtered.length} ${pluralCompounds(filtered.length)}`
       : `Найдено: ${filtered.length} из ${COMPOUNDS.length}`;
     const startAllRefBtn = $('ref-start-all-btn');
     if (startAllRefBtn) {
@@ -819,8 +840,8 @@
           ${statusHtml}
         </div>
         <div class="ref-name ref-secret">${escapeHtml(item.name)}</div>
-        <div class="ref-sys ref-secret">${escapeHtml(item.systematic)} · ${escapeHtml(item.category)}</div>
-        <div class="ref-note ref-secret">${escapeHtml(item.note)}</div>
+        <div class="ref-sys ref-secret">${formatProse(item.systematic)} · ${escapeHtml(item.category)}</div>
+        <div class="ref-note ref-secret">${formatProse(item.note)}</div>
         ${refHideNames ? '<div class="ref-reveal-hint">Нажмите, чтобы проверить себя</div>' : ''}
       `;
 
