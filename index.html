@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ХимТривиал" />
+  <meta name="description" content="Тренажёр тривиальных названий химических соединений: школьная программа, ЕГЭ/ОГЭ и углублённая химия с разбором ошибок." />
+  <title>ХимТривиал — тренажёр тривиальных названий</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button id="brand-home-btn" class="brand" type="button" aria-label="На главную">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6"/>
+              <path d="M10 3v6.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 9.5V3"/>
+              <path d="M7.5 15h9"/>
+            </svg>
+          </span>
+          <span class="brand-name">ХимТривиал</span>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="desktop-nav" aria-label="Основная навигация">
+          <button class="nav-btn active" data-tab="train" type="button">Тренажёр</button>
+          <button class="nav-btn" data-tab="mistakes" type="button">
+            <span>Ошибки</span>
+            <span id="nav-mistakes-badge-desktop" class="nav-count is-error hidden">0</span>
+          </button>
+          <button class="nav-btn" data-tab="reference" type="button">
+            <span>Все формулы</span>
+            <span id="nav-all-badge-desktop" class="nav-count">92</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button id="install-btn" class="header-action" type="button" title="Установить на телефон">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="2" width="12" height="20" rx="2.5"/>
+              <path d="M12 18h.01"/>
+            </svg>
+            <span class="hide-xs">На телефон</span>
+          </button>
+          <button id="theme-btn" class="icon-btn" type="button" aria-label="Тема: как в системе" title="Тема: как в системе">
+            <svg id="theme-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Top Tabs (never blocked by bottom badges or OS nav bar) -->
+      <nav class="mobile-nav" aria-label="Мобильная навигация">
+        <button class="mob-nav-btn active" data-tab="train" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 3h6"/>
+            <path d="M10 3v6.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 9.5V3"/>
+            <path d="M7.5 15h9"/>
+          </svg>
+          <span>Тренажёр</span>
+        </button>
+        <button class="mob-nav-btn" data-tab="mistakes" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 8v4"/>
+            <path d="M12 16h.01"/>
+          </svg>
+          <span>Ошибки</span>
+          <span id="nav-mistakes-badge-mobile" class="mob-badge hidden">0</span>
+        </button>
+        <button class="mob-nav-btn" data-tab="reference" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16"/>
+            <path d="M4 12h16"/>
+            <path d="M4 18h10"/>
+          </svg>
+          <span>Все (92)</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- TAB 1: TRAINER (Setup / Quiz / Results) -->
+      <section id="tab-train" class="tab-panel active">
+        <!-- Setup Screen -->
+        <div id="view-setup" class="setup-layout">
+          <div class="setup-header">
+            <div>
+              <h1 class="page-title">Тренажёр формул</h1>
+              <p class="page-lead desktop-only">Выберите уровень сложности и направление — три варианта ответа, мгновенный разбор ошибок.</p>
+            </div>
+            <div class="mastery-chip">
+              <span class="mastery-label">Изучено</span>
+              <span class="mastery-value" id="overall-mastered">0 / 92</span>
+            </div>
+          </div>
+
+          <!-- Level Selection -->
+          <div class="block">
+            <div class="block-label">Уровень сложности</div>
+            <div id="level-grid" class="level-grid"></div>
+          </div>
+
+          <!-- Mode & Length Settings -->
+          <div class="settings-row">
+            <div class="setting-group">
+              <div class="block-label">Направление</div>
+              <div id="mode-group" class="segmented">
+                <button type="button" class="seg-btn active" data-mode="f2n">Формула → Имя</button>
+                <button type="button" class="seg-btn" data-mode="n2f">Имя → Формула</button>
+                <button type="button" class="seg-btn" data-mode="mixed">Микс</button>
+              </div>
+            </div>
+
+            <div class="setting-group">
+              <div class="block-label">Вопросов</div>
+              <div id="length-group" class="segmented">
+                <button type="button" class="seg-btn active" data-length="10">10</button>
+                <button type="button" class="seg-btn" data-length="20">20</button>
+                <button type="button" class="seg-btn" data-length="all">Все</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Start Actions -->
+          <div class="action-bar">
+            <button id="start-quiz-btn" type="button" class="btn btn-primary btn-lg">
+              <span>Начать тест</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m13 6 6 6-6 6"/>
+              </svg>
+            </button>
+            <button id="quick-mistakes-btn" type="button" class="btn btn-outline-warn btn-lg hidden">
+              Исправить ошибки (<span id="quick-mistakes-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="view-quiz" class="quiz-layout hidden">
+          <div class="quiz-topbar">
+            <button id="exit-quiz-btn" type="button" class="text-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"/>
+                <path d="m11 18-6-6 6-6"/>
+              </svg>
+              <span>Выход</span>
+            </button>
+
+            <div class="quiz-meta">
+              <span id="quiz-mode-pill" class="meta-tag">Школа</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span id="quiz-progress-text" class="meta-num">1 / 10</span>
+              <span id="quiz-streak-wrap" class="meta-streak hidden" title="Серия верных ответов">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M13.5 2.3c.4 3.1-1.3 5-2.6 6.4-.8.9-1.4 1.6-1.4 2.8 0 1 .7 1.8 1.6 1.9 1 .1 1.8-.6 2-1.6.1-.6.8-.9 1.3-.5 2 1.6 3.1 4 3.1 6.4 0 3.5-2.7 6.3-6 6.3s-6-2.8-6-6.3c0-3.4 2-6.2 4.3-8.6 1.5-1.6 3-3.5 2.9-6.2 0-.6.7-.9.8-.6z"/>
+                </svg>
+                <span id="quiz-streak-text">0</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div id="quiz-progress-bar" class="progress-fill" style="width: 0%"></div>
+          </div>
+
+          <!-- Error Correction Context Banner -->
+          <div id="fix-context-card" class="fix-context hidden">
+            <div class="fix-context-label">Разбор прошлой ошибки</div>
+            <div id="fix-context-body" class="fix-context-body"></div>
+          </div>
+
+          <!-- Formula / Name Prompt -->
+          <div class="prompt-card">
+            <div class="prompt-eyebrow">
+              <span id="prompt-category">Кислоты</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span id="prompt-subtitle">Выберите тривиальное название</span>
+            </div>
+            <div id="prompt-value" class="prompt-value formula">HCl</div>
+          </div>
+
+          <!-- 3 Answer Choices -->
+          <div id="options-list" class="options-list"></div>
+
+          <!-- Feedback / Explanation Card -->
+          <div id="feedback-card" class="feedback-card hidden">
+            <div class="feedback-top">
+              <div id="feedback-header" class="feedback-header"></div>
+              <button id="next-question-btn" type="button" class="btn btn-primary btn-sm">Дальше</button>
+            </div>
+            <div id="feedback-body" class="feedback-body"></div>
+            <div class="feedback-kbd hide-sm">Нажмите Enter или Пробел для перехода</div>
+          </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="view-results" class="quiz-layout hidden">
+          <div class="surface-card result-card">
+            <div id="result-badge" class="result-eyebrow">Тест завершён</div>
+            <div id="result-score" class="result-score">8 / 10</div>
+            <p id="result-message" class="result-message"></p>
+
+            <div class="result-metrics">
+              <div class="metric-cell">
+                <div id="result-accuracy" class="metric-val">80%</div>
+                <div class="metric-lbl">Точность</div>
+              </div>
+              <div class="metric-cell">
+                <div id="result-streak" class="metric-val">5</div>
+                <div class="metric-lbl">Серия</div>
+              </div>
+              <div class="metric-cell">
+                <div id="result-errors-count" class="metric-val">2</div>
+                <div class="metric-lbl">Ошибок</div>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button id="fix-round-mistakes-btn" type="button" class="btn btn-outline-warn hidden">
+                Исправить ошибки
+              </button>
+              <button id="retry-same-btn" type="button" class="btn btn-primary">
+                Пройти ещё раз
+              </button>
+              <button id="back-to-setup-btn" type="button" class="btn btn-secondary">
+                К уровням
+              </button>
+            </div>
+          </div>
+
+          <!-- Detailed Mistake Breakdown -->
+          <div id="result-mistakes-section" class="block hidden">
+            <div class="block-head-row">
+              <h2 class="section-title">Разбор ошибок</h2>
+              <span class="muted-note">Изучите разницу и закрепите повторно</span>
+            </div>
+            <div id="result-mistakes-list" class="stack-sm"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MISTAKES HUB -->
+      <section id="tab-mistakes" class="tab-panel">
+        <div class="setup-layout">
+          <div class="setup-header">
+            <div>
+              <h1 class="page-title">Исправить ошибки</h1>
+              <p class="page-lead">Все формулы, в которых были неверные ответы, с разбором и повторной проверкой.</p>
+            </div>
+            <div class="inline-actions">
+              <button id="start-fix-all-btn" type="button" class="btn btn-primary btn-sm hidden">
+                Исправить все
+              </button>
+              <button id="clear-mistakes-btn" type="button" class="btn btn-ghost btn-sm hidden">
+                Очистить
+              </button>
+            </div>
+          </div>
+
+          <div id="mistakes-empty" class="surface-card empty-state">
+            <div class="empty-mark" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+            </div>
+            <h3>Ошибок нет</h3>
+            <p class="muted-note">Пройдите тест — если встретится сложная формула, она автоматически попадёт сюда с подробным объяснением.</p>
+            <button id="go-train-from-empty-btn" type="button" class="btn btn-primary btn-sm">Перейти к тренажёру</button>
+          </div>
+
+          <div id="mistakes-cards-list" class="stack-sm"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ALL FORMULAS / REFERENCE -->
+      <section id="tab-reference" class="tab-panel">
+        <div class="setup-layout">
+          <div class="setup-header">
+            <div>
+              <h1 class="page-title">Все формулы</h1>
+              <p class="page-lead">Полная база соединений для поиска, быстрого повторения и самопроверки.</p>
+            </div>
+            <span id="ref-count" class="mastery-chip">92 соединения</span>
+          </div>
+
+          <div class="ref-toolbar">
+            <div class="search-wrap">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.5-3.5"/>
+              </svg>
+              <input
+                id="ref-search"
+                class="search-input"
+                type="search"
+                placeholder="Поиск: NaHCO3, сода, купорос, селитра..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="ref-actions-row">
+              <button id="ref-start-all-btn" type="button" class="btn btn-primary btn-sm">
+                Пройти тест по всем (92)
+              </button>
+              <button id="ref-toggle-blur-btn" type="button" class="btn btn-secondary btn-sm">
+                Скрыть названия
+              </button>
+            </div>
+
+            <div class="filter-scroller">
+              <div id="ref-level-filters" class="chip-row">
+                <button type="button" class="chip active" data-ref-level="all">Все уровни</button>
+                <button type="button" class="chip" data-ref-level="school">Школа</button>
+                <button type="button" class="chip" data-ref-level="ege">ЕГЭ / ОГЭ</button>
+                <button type="button" class="chip" data-ref-level="advanced">Углублённая</button>
+              </div>
+            </div>
+
+            <div class="filter-scroller">
+              <div id="ref-cat-filters" class="chip-row"></div>
+            </div>
+          </div>
+
+          <div id="ref-list" class="ref-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Desktop Footer -->
+    <footer class="app-footer">
+      <span>ХимТривиал · Офлайн-тренажёр · Прогресс сохраняется локально</span>
+      <button id="reset-progress-btn" type="button" class="link-btn">Сбросить прогресс</button>
+    </footer>
+  </div>
+
+  <!-- Install Guide Modal -->
+  <div id="install-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="install-modal-title">Установить на телефон</h3>
+        <button id="close-install-modal" class="icon-btn" type="button" aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/>
+            <path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body stack-sm">
+        <p class="muted-note">Приложение устанавливается прямо из браузера и работает без интернета.</p>
+        <div class="guide-box">
+          <strong>Android (Chrome / Edge)</strong>
+          <p>Откройте меню браузера в правом верхнем углу и выберите «Установить приложение» или «Добавить на главный экран».</p>
+        </div>
+        <div class="guide-box">
+          <strong>iPhone (Safari)</strong>
+          <p>Нажмите «Поделиться» внизу экрана и выберите «На экран "Домой"».</p>
+        </div>
+        <button id="trigger-native-install" type="button" class="btn btn-primary hidden">Установить сейчас</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data/compounds.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

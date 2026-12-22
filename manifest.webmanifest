@@ -1,0 +1,20 @@
+{
+  "name": "ХимТривиал — тренажёр тривиальных названий",
+  "short_name": "ХимТривиал",
+  "description": "Мобильный и веб-тренажёр тривиальных названий химических соединений: школа, ЕГЭ/ОГЭ и углублённая химия.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f6f2",
+  "theme_color": "#0f766e",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
