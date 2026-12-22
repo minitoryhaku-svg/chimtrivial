@@ -287,7 +287,31 @@ button, input {
 .setup-layout {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
+}
+
+@media (max-width: 719px) {
+  .main-content {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 14px 28px;
+  }
+
+  #tab-train.active {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #view-setup {
+    flex: 1;
+    gap: 16px;
+  }
+
+  #view-setup .action-bar {
+    margin-top: auto;
+    padding-top: 12px;
+  }
 }
 
 .quiz-layout {
@@ -520,11 +544,12 @@ button, input {
 .seg-btn {
   border: none;
   background: transparent;
-  min-height: 36px;
-  padding: 6px 8px;
+  min-height: 38px;
+  padding: 6px 6px;
   border-radius: 7px;
   font-size: 13px;
   font-weight: 500;
+  white-space: nowrap;
   color: var(--text-muted);
   cursor: pointer;
   transition: background 120ms ease, color 120ms ease;
@@ -1339,7 +1364,11 @@ button, input {
   color: var(--text-muted);
 }
 
-/* ==================== RESPONSIVE ==================== */
+@media (display-mode: standalone) {
+  #install-btn {
+    display: none;
+  }
+}
 .desktop-only { display: none; }
 .hide-xs { display: none; }
 .hide-sm { display: none; }
