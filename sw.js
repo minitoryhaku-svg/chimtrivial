@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chem-trivial-v8';
+const CACHE_NAME = 'chem-trivial-v9';
 const ASSETS = [
   './',
   './index.html',
@@ -13,7 +13,10 @@ const ASSETS = [
   './fonts/jetbrains-mono-cyrillic.woff2',
   './fonts/jetbrains-mono-latin.woff2',
   './manifest.webmanifest',
-  './icon.svg'
+  './icon.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-512.png'
 ];
 
 self.addEventListener('install', (event) => {

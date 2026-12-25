@@ -1040,4 +1040,10 @@
   setupPWA();
   renderCategoryChips();
   renderSetup();
+
+  // Support Android launcher shortcuts (?tab=mistakes / ?tab=reference)
+  const initialTab = new URLSearchParams(location.search).get('tab');
+  if (initialTab === 'mistakes' || initialTab === 'reference') {
+    switchTab(initialTab);
+  }
 })();
