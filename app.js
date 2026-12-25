@@ -914,7 +914,15 @@
   // ==================== PWA INSTALL & SW ====================
   function setupPWA() {
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      let reloadedForSw = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (reloadedForSw) return;
+        reloadedForSw = true;
+        location.reload();
+      });
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+        reg.update().catch(() => {});
+      }).catch(() => {});
     }
 
     window.addEventListener('beforeinstallprompt', (e) => {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chem-trivial-v10';
+const CACHE_NAME = 'chem-trivial-v11';
 const ASSETS = [
   './',
   './index.html',
@@ -37,17 +37,35 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        if (!response || response.status !== 200 || response.type !== 'basic') {
+  const url = new URL(event.request.url);
+  const isStaticAsset = /\.(woff2|png|svg|ico)$/i.test(url.pathname);
+
+  if (isStaticAsset) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((response) => {
+          if (response && response.status === 200 && response.type === 'basic') {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
           return response;
-        }
+        });
+      })
+    );
+    return;
+  }
+
+  // Network-first so updates appear immediately online
+  event.respondWith(
+    fetch(event.request).then((response) => {
+      if (response && response.status === 200 && response.type === 'basic') {
         const clone = response.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        return response;
-      }).catch(() => caches.match('./index.html'));
-    })
+      }
+      return response;
+    }).catch(() =>
+      caches.match(event.request).then((cached) => cached || caches.match('./index.html'))
+    )
   );
 });
