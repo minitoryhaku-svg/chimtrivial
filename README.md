@@ -2,7 +2,8 @@
 
 Бесплатный веб-сайт и мобильное PWA/Android-приложение для быстрого закрепления тривиальных названий химических соединений перед экзаменами, ОГЭ, ЕГЭ и поступлением в медицинские и химические вузы.
 
-**Открыть приложение:** https://minitoryhaku-svg.github.io/chimtrivial/
+**Открыть в браузере (iOS / Android / ПК):** https://minitoryhaku-svg.github.io/chimtrivial/
+**Скачать Android APK:** [Последний релиз (GitHub Releases)](https://github.com/minitoryhaku-svg/chimtrivial/releases/latest)
 
 ## Что внутри
 - **92 проверенных соединения** на 3 уровнях сложности:
