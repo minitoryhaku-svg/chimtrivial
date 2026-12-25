@@ -7,6 +7,7 @@
   const BY_ID = Object.fromEntries(COMPOUNDS.map((c) => [c.id, c]));
 
   const STORAGE_KEY = 'chem_trivial_state_v1';
+  const APP_URL = 'https://minitoryhaku-svg.github.io/chimtrivial/';
 
   // Persistent state
   let store = loadStore();
@@ -874,6 +875,42 @@
     });
   }
 
+  async function shareQuizResult() {
+    const total = quiz.queue.length;
+    const accuracy = total ? Math.round((quiz.correct / total) * 100) : 100;
+    const topic = quiz.isFixMode
+      ? 'Исправление ошибок'
+      : quiz.customLabel
+        ? quiz.customLabel
+        : selectedLevel === 'all'
+          ? 'Все уровни'
+          : (LEVELS[selectedLevel]?.title || 'Тренажёр');
+
+    const text = `Мой результат в ХимТривиал: ${quiz.correct} из ${total} (${accuracy}%) — ${topic}. Попробуй пройти без ошибок:`;
+    const btn = $('share-result-btn');
+    const label = btn ? btn.querySelector('span') : null;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'ХимТривиал', text, url: APP_URL });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(`${text} ${APP_URL}`);
+      if (label) {
+        const orig = label.textContent;
+        label.textContent = 'Скопировано';
+        setTimeout(() => { label.textContent = orig; }, 2000);
+      }
+    } catch {
+      window.prompt('Скопируйте результат:', `${text} ${APP_URL}`);
+    }
+  }
+
   // ==================== PWA INSTALL & SW ====================
   function setupPWA() {
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
@@ -954,6 +991,7 @@
     $('fix-round-mistakes-btn').addEventListener('click', () => {
       startFixMistakesQuiz(quiz.roundMistakes);
     });
+    $('share-result-btn').addEventListener('click', shareQuizResult);
     $('retry-same-btn').addEventListener('click', () => {
       if (quiz.isFixMode) startFixMistakesQuiz();
       else startStandardQuiz();
@@ -1004,8 +1042,21 @@
       });
     });
 
+    // Contact & About modal
+    $('contact-btn').addEventListener('click', () => {
+      $('contact-modal').classList.remove('hidden');
+    });
+
+    $('close-contact-modal').addEventListener('click', () => {
+      $('contact-modal').classList.add('hidden');
+    });
+
+    $('contact-modal').addEventListener('click', (e) => {
+      if (e.target === $('contact-modal')) $('contact-modal').classList.add('hidden');
+    });
+
     // Reset progress
-    $('reset-progress-btn').addEventListener('click', () => {
+    function handleResetProgress() {
       if (confirm('Сбросить весь изученный прогресс и список ошибок?')) {
         store.mastered = {};
         store.mistakes = {};
@@ -1014,8 +1065,12 @@
         renderSetup();
         if (activeTab === 'mistakes') renderMistakesTab();
         if (activeTab === 'reference') renderReference();
+        $('contact-modal').classList.add('hidden');
       }
-    });
+    }
+
+    $('reset-progress-btn').addEventListener('click', handleResetProgress);
+    $('reset-progress-modal-btn').addEventListener('click', handleResetProgress);
 
     // Desktop keyboard shortcuts (1, 2, 3, Enter/Space)
     document.addEventListener('keydown', (e) => {

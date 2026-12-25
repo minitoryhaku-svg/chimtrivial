@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chem-trivial-v9';
+const CACHE_NAME = 'chem-trivial-v10';
 const ASSETS = [
   './',
   './index.html',

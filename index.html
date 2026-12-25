@@ -54,6 +54,13 @@
             </svg>
             <span class="hide-xs">На телефон</span>
           </button>
+          <button id="contact-btn" class="icon-btn fx-sink" type="button" aria-label="О проекте и связь с автором" title="О проекте и связь с автором">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 16v-4"/>
+              <path d="M12 8h.01"/>
+            </svg>
+          </button>
           <button id="theme-btn" class="icon-btn fx-sink" type="button" aria-label="Тема: как в системе" title="Тема: как в системе">
             <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="9"/>
@@ -207,6 +214,16 @@
               <button id="fix-round-mistakes-btn" type="button" class="btn btn-outline-warn fx-sink hidden">
                 Исправить ошибки
               </button>
+              <button id="share-result-btn" type="button" class="btn btn-secondary fx-sink">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3"/>
+                  <circle cx="6" cy="12" r="3"/>
+                  <circle cx="18" cy="19" r="3"/>
+                  <path d="m8.6 13.5 6.8 4"/>
+                  <path d="m15.4 6.5-6.8 4"/>
+                </svg>
+                <span>Поделиться</span>
+              </button>
               <button id="retry-same-btn" type="button" class="btn btn-primary fx-sink">
                 Пройти ещё раз
               </button>
@@ -316,7 +333,12 @@
 
     <!-- Desktop Footer -->
     <footer class="app-footer">
-      <span>ХимТривиал · Офлайн-тренажёр · Прогресс сохраняется на устройстве</span>
+      <span>
+        ХимТривиал · Связь:
+        <a class="footer-link" href="https://t.me/Skullber1" target="_blank" rel="noopener noreferrer">@Skullber1</a>
+        ·
+        <a class="footer-link" href="mailto:minitoryhaku@gmail.com">minitoryhaku@gmail.com</a>
+      </span>
       <button id="reset-progress-btn" type="button" class="link-btn">Сбросить прогресс</button>
     </footer>
 
@@ -379,6 +401,45 @@
           <p>Нажмите «Поделиться» внизу экрана и выберите «На экран "Домой"».</p>
         </div>
         <button id="trigger-native-install" type="button" class="btn btn-primary fx-sink hidden">Установить сейчас</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact & About Modal -->
+  <div id="contact-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="contact-modal-title">О проекте и связь</h3>
+        <button id="close-contact-modal" class="icon-btn" type="button" aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/>
+            <path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body stack-sm">
+        <p class="muted-note">ХимТривиал — бесплатный офлайн-тренажёр тривиальных названий химических соединений для школьников и абитуриентов.</p>
+        <p class="muted-note">По вопросам новых формул, предложений, сотрудничества и приобретения проекта:</p>
+        <div class="contact-links">
+          <a class="btn btn-primary fx-sink contact-link-btn" href="https://t.me/Skullber1" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m22 2-7 20-4-9-9-4Z"/>
+              <path d="M22 2 11 13"/>
+            </svg>
+            <span>Telegram: @Skullber1</span>
+          </a>
+          <a class="btn btn-secondary fx-sink contact-link-btn" href="mailto:minitoryhaku@gmail.com">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-10 6L2 7"/>
+            </svg>
+            <span>minitoryhaku@gmail.com</span>
+          </a>
+        </div>
+        <div class="modal-footer-row">
+          <span class="muted-note">Прогресс хранится на устройстве</span>
+          <button id="reset-progress-modal-btn" type="button" class="link-btn">Сбросить прогресс</button>
+        </div>
       </div>
     </div>
   </div>
