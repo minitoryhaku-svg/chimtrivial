@@ -2,18 +2,21 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ХимТривиал" />
   <meta name="description" content="Тренажёр тривиальных названий химических соединений: школьная программа, ЕГЭ/ОГЭ и углублённая химия с разбором ошибок." />
   <title>ХимТривиал — тренажёр тривиальных названий</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
-  <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="stylesheet" href="./fonts/fonts.css" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -140,7 +143,7 @@
             <span class="cross-promo-body">
               <span class="cross-promo-eyebrow">Другие наши приложения</span>
               <span class="cross-promo-title">БиоТривиал — тренажёр по биологии</span>
-              <span class="cross-promo-desc">Сдаёшь биологию в медвуз? 364 вопроса по всем разделам ждут здесь!</span>
+              <span class="cross-promo-desc">Сдаёшь биологию в медвуз? 500 вопросов по всем разделам ждут здесь!</span>
             </span>
             <svg class="cross-promo-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14"/>
@@ -186,8 +189,6 @@
           <!-- Formula / Name Prompt -->
           <div id="prompt-card" class="prompt-card">
             <div class="prompt-eyebrow">
-              <span id="prompt-category">Кислоты</span>
-              <span class="meta-sep" aria-hidden="true">·</span>
               <span id="prompt-subtitle">Выберите тривиальное название</span>
             </div>
             <div id="prompt-value" class="prompt-value formula">HCl</div>
@@ -412,12 +413,16 @@
       <div class="modal-body stack-sm">
         <p class="muted-note">Приложение устанавливается прямо из браузера и работает без интернета.</p>
         <div class="guide-box">
-          <strong>Android (Chrome / Edge)</strong>
-          <p>Откройте меню браузера в правом верхнем углу и выберите «Установить приложение» или «Добавить на главный экран».</p>
+          <strong>iPhone / iPad (Safari — без антивирусов и App Store)</strong>
+          <p>Откройте сайт в <strong>Safari</strong>, нажмите кнопку «Поделиться» (квадрат со стрелкой вверх) и выберите <strong>«На экран „Домой“»</strong>.</p>
+        </div>
+        <div id="ios-inapp-tip" class="guide-box hidden">
+          <strong>Открыто внутри Telegram или Instagram?</strong>
+          <p>Во встроенном браузере кнопки установки нет — нажмите значок компаса Safari в углу экрана, чтобы открыть сайт в Safari и добавить на экран «Домой».</p>
         </div>
         <div class="guide-box">
-          <strong>iPhone (Safari)</strong>
-          <p>Нажмите «Поделиться» внизу экрана и выберите «На экран "Домой"».</p>
+          <strong>Android (Chrome / Edge — без предупреждений Play Защиты)</strong>
+          <p>Откройте меню браузера (три точки в углу) и выберите «Установить приложение» или «Добавить на главный экран».</p>
         </div>
         <button id="trigger-native-install" type="button" class="btn btn-primary fx-sink hidden">Установить сейчас</button>
       </div>
@@ -457,7 +462,7 @@
         </div>
         <div class="guide-box">
           <strong>Другие наши приложения</strong>
-          <p>Готовишься ещё и к биологии? Открой <a class="footer-link" href="https://minitoryhaku-svg.github.io/biotrivial/" target="_blank" rel="noopener noreferrer">БиоТривиал</a> — 364 вопроса по всем разделам для поступающих в медвуз.</p>
+          <p>Готовишься ещё и к биологии? Открой <a class="footer-link" href="https://minitoryhaku-svg.github.io/biotrivial/" target="_blank" rel="noopener noreferrer">БиоТривиал</a> — 500 вопросов по всем разделам для поступающих в медвуз.</p>
         </div>
         <div class="modal-footer-row">
           <span class="muted-note">Прогресс хранится на устройстве</span>
